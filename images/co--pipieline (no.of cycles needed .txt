@@ -1,0 +1,1 @@
+co--pipieline (no.of cycles needed for execution,  handiling interrupt,Memory Capacity)

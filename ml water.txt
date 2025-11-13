@@ -1,0 +1,163 @@
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import scale.StandardScaler
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+df=pd.read_csv(" ")
+df.head()
+
+df.columns
+
+df.shape
+
+df.info()
+
+fig,ax=plt.subplots(figsize=(4,4))
+sns.distplot(df.ph)
+
+df.describe()
+
+df.isnull().sum()
+
+df.hist(figsize=(10,10))
+
+df['ph'].fillna(df['ph'].median(),inplace=True)
+df.isnull().sum()
+
+df['Sulphate'].fillna(df['Sulphate'].median(),inplace=True)
+
+df.isnull().sum()
+
+p=df.hist(figsize=(10,10))
+
+fig,ax=plt.subplots(figsize=(4,4))
+sns.distplot(df.Trihalomethanes)
+
+fig, ax=plt.subplots(figsize=(4,4))
+sns.distplot(df.Sulfate)
+
+plt.figure(figsize=(8,8))
+p=sns.heatmap(df.corr(),annot=True,cmap='RdY1Gn')
+
+
+
+Training
+
+from sk.learn.model_selection import train_test_split
+from sklearn.datasets from import make_classificaiton
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVM
+from sklearn.neigbors import KNeigborsClassifier
+from sklearn.neural_network import MLPClassifier
+from sklearn.naive_bayes import GaussianNB
+from sklearn.cluster import KMeans
+from sklearn .metrics import accuracy_score
+
+
+x,y=make_classification(n_samples=1000,n_features=20,n_informative=10,n_classes=2,random_state=42)
+
+Split the dataset
+X_train, X_test, y _ train, y_test = train_test_split(X,y,test_size=0.2,random_state=42)
+
+models={
+	'Logistic Regression':LogisticRegression(),
+	'Decision Tree':DecisionTreeClassifier(),
+	'Random Forest':RandomForestClassifier(),
+	'SVM':SVC(),
+	'K-Nearest Neigbors':KNeighborsClassifier(),
+	'Neural Network':MLPClassifier(),
+	'Naive bayes':GaussianNB(),
+	'K-Means Clustering':Kmeans(n_clusters=2)
+}
+
+
+Train and evaluate each model
+
+
+for name,model in models. items():
+	model.fit(X_train,y_train)
+	y_pred=model.predict(X_test)
+	accuracy=accuracy-score(y_test, y_pred)
+	print(f'{nmae}:Accuracy - {accuracy: .4f}')
+
+
+
+from sklearn.svm import SVC
+
+svc-model=SVC()
+svc_model.fit(X_train,y_train)
+y_pred=svc_model.predict(X_test)
+from sklearn import metrics
+print("Accuracy Score=",format(metrics.accuracy_score(y_test,y_pred)))
+from sklearn.metrics import classification_report,confusion_matrix
+
+print(confusion_matrix(y_test,y_pred))
+print(classification_report(y_test,y_pred))
+
+
+
+
+
+
+
+
+
+correct
+
+
+import streamlit as st
+import pandas as pd
+from sklearn.svm import SVC
+SVM=SVC(kernel='rbf')
+
+@st.cache_data
+def load_data():
+    data = pd.read_csv("C:/Users/Laxman/OneDrive/Desktop/vscode/wap.csv")  # Fix path and file extension
+    return data
+
+def train_model(data, target_column, features):
+    x = data[features]
+    y = data[target_column]
+    model = SVC(kernel='rbf')  # Correct class and kernel
+    model.fit(x, y)  # Use lowercase 'x'
+    return model
+
+def main():
+    st.title("WATER QUALITY PREDICTION")
+    data = load_data()
+
+    features = ['ph', 'hardness', 'Solids', 'Chloramines', 'Sulfate', 
+               'Conductivity', 'Organic_carbon', 'Trihalomethanes', 'Turbidity']
+    target_column = 'Potability'  # Valid column name
+
+
+
+
+
+
+
+    # Inside main():
+    a = float(st.number_input("pH"))
+    b = float(st.number_input("Hardness"))
+    c = float(st.number_input("Solids"))
+    d = float(st.number_input("Chloramines"))
+    e = float(st.number_input("Sulfate"))
+    f = float(st.number_input("Conductivity"))
+    g = float(st.number_input("Organic_carbon"))
+    h = float(st.number_input("Trihalomethanes"))
+    i = float(st.number_input("Turbidity"))
+    user_input = [a, b, c, d, e, f, g, h, i]
+
+    model = train_model(data, target_column, features)
+    prediction = model.predict(pd.DataFrame([user_input], columns=features))
+
+    st.write("Prediction")
+    st.write(f"The predicted value for {target_column} is: {prediction[0]}")
+
+if __name__ == "__main__":
+    main()
